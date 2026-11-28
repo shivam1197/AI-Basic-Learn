@@ -17,14 +17,6 @@ export const advancedLessons = [
       "Positional Information": "Signals about token order or relative distance.",
       "Attention Weights": "Numbers that scale how much each allowed position contributes in one attention head.",
     },
-    lab: {
-      title: "Explore illustrative attention weights",
-      description: "Compare two example heads attending from “it.” These weights are illustrative.",
-      options: [
-        ["Head one", { labels: ["chef", "dropped", "plate", "it"], values: [10, 15, 65, 10], note: "In this head, “plate” contributes the largest share." }],
-        ["Head two", { labels: ["chef", "dropped", "plate", "it"], values: [15, 60, 15, 10], note: "This head emphasizes “dropped.” An attention weight alone does not explain a model’s final answer." }],
-      ],
-    },
     quiz: ["What allows self-attention to account for token order?", ["Positional Information", "The final answer", "The length of the glossary"], 0, "Positional Information gives the model signals about token order."],
   },
   {
@@ -83,21 +75,6 @@ export const advancedLessons = [
       "Temperature": "A setting that adjusts the concentration of sampling probabilities.",
       "Nucleus Sampling": "Sampling from the smallest set of highest-probability tokens that reaches a cumulative probability threshold.",
     },
-    lab: {
-      title: "Change the sampling temperature",
-      description: "These probabilities are calculated from the same three example logits at each setting.",
-      options: [0.5, 1, 2].map((temperature) => {
-        const scores = [4, 2, 1].map((logit) => Math.exp((logit - 4) / temperature));
-        const total = scores.reduce((sum, score) => sum + score, 0);
-        return [`Temperature ${temperature}`, {
-          labels: ["Paris", "Lyon", "Nice"],
-          values: scores.map((score) => 100 * score / total),
-          note: temperature < 1 ? "Lower temperature concentrates probability on the highest-scoring choice." :
-            temperature > 1 ? "Higher temperature spreads more probability to the other choices." :
-            "At temperature one, the logits are unchanged before conversion to probabilities.",
-        }];
-      }),
-    },
     quiz: ["What usually happens when sampling temperature decreases?", ["The model adds more tokens to its vocabulary", "The most likely tokens get more probability", "Every claim becomes factual"], 1, "Lower temperature makes the distribution more concentrated. Factual accuracy still needs to be evaluated."],
   },
   {
@@ -117,18 +94,6 @@ export const advancedLessons = [
       "Precision": "The fraction of positive predictions that are correct.",
       "Recall": "The fraction of actual positives that were correctly detected.",
       "Distribution Shift": "A change in the data a system encounters compared with development or earlier operation.",
-    },
-    lab: {
-      title: "Compare two alert thresholds",
-      description: "Both thresholds see the same 100 confirmed positive cases.",
-      options: [
-        ["Strict threshold", 60, 10, 40],
-        ["Broad threshold", 90, 30, 10],
-      ].map(([label, truePositives, falsePositives, falseNegatives]) => [label, {
-        labels: ["Precision", "Recall"],
-        values: [100 * truePositives / (truePositives + falsePositives), 100 * truePositives / (truePositives + falseNegatives)],
-        note: `${truePositives} correct alerts, ${falsePositives} false alerts, and ${falseNegatives} missed cases.`,
-      }]),
     },
     quiz: ["Which metric tells you how many real fraud cases the system caught?", ["Precision", "Recall", "The number of alerts alone"], 1, "Recall compares correct positive predictions with all actual positive cases."],
   },

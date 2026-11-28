@@ -1,3 +1,4 @@
+import { mountPlayground } from "./playground.js";
 import { lessons as basicLessons } from "./lessons.js";
 import { advancedLessons } from "./advanced-lessons.js";
 
@@ -70,41 +71,6 @@ function createDiagram(lesson) {
   return diagram;
 }
 
-function createLab(lab) {
-  const figure = element("figure", "diagram lab");
-  const controls = element("div", "suggestions lab-controls");
-  const result = element("div", "lab-result");
-  result.setAttribute("aria-live", "polite");
-  const buttons = lab.options.map(([label, data], index) => {
-    const button = element("button", "", label);
-    button.type = "button";
-    button.setAttribute("aria-pressed", String(index === 0));
-    button.addEventListener("click", () => update(button, data));
-    controls.append(button);
-    return button;
-  });
-
-  function update(selected, { labels, values, note }) {
-    for (const button of buttons) button.setAttribute("aria-pressed", String(button === selected));
-    const chart = element("ul", "lab-chart");
-    labels.forEach((label, index) => {
-      const row = element("li", "lab-row");
-      const track = element("span", "lab-track");
-      track.setAttribute("aria-hidden", "true");
-      const fill = element("span", "lab-fill");
-      fill.style.width = `${values[index]}%`;
-      track.append(fill);
-      row.append(element("span", "", label), track, element("strong", "", `${Number(values[index].toFixed(1))}%`));
-      chart.append(row);
-    });
-    result.replaceChildren(chart, element("p", "diagram-detail", note));
-  }
-
-  update(buttons[0], lab.options[0][1]);
-  figure.append(element("figcaption", "", lab.title), element("p", "lab-description", lab.description), controls, result);
-  return figure;
-}
-
 function appendMessage(message) {
   conversation.append(message);
   conversation.scrollTop = message.offsetHeight > conversation.clientHeight
@@ -113,14 +79,19 @@ function appendMessage(message) {
 }
 
 function showLesson(lesson, clear = false, heading = lesson.title, explanation = "") {
+  if (currentLesson !== lesson || clear) mountPlayground(lesson);
   currentLesson = lesson;
   if (clear) conversation.replaceChildren();
   const message = element("article", "message");
-  message.append(element("h2", "", heading));
-  if (explanation) message.append(highlightedParagraph(explanation, lesson.terms));
-  else message.append(highlightedParagraph(lesson.text, lesson.terms), highlightedParagraph(lesson.example, lesson.terms));
-  message.append(createDiagram(lesson));
-  if (lesson.lab) message.append(createLab(lesson.lab));
+  if (clear) {
+    const details = element("details");
+    details.append(element("summary", "", "Discuss " + lesson.title), highlightedParagraph(lesson.text, lesson.terms),
+      highlightedParagraph(lesson.example, lesson.terms));
+    message.append(details);
+  } else {
+    message.append(element("h2", "", heading), highlightedParagraph(explanation || lesson.text, lesson.terms));
+    if (!explanation) message.append(createDiagram(lesson));
+  }
   appendMessage(message);
   for (const button of topics.children) {
     if (button.dataset.lesson === lesson.title) button.setAttribute("aria-current", "true");
@@ -231,9 +202,6 @@ if (isAdvanced) {
   document.querySelector("#basics-tutor").removeAttribute("aria-current");
   document.querySelector("#advanced-tutor").setAttribute("aria-current", "page");
   document.querySelector("#workspace-level").textContent = "Advanced";
-  document.querySelector("#hero-level").textContent = "✦   ADVANCED LEARNING";
-  document.querySelector("#page-title").textContent = "Advanced Visual Tutor";
-  document.querySelector("#hero-description").textContent = "Explore how modern models generate, use tools, and get evaluated.";
   document.querySelector("#assistant-name").textContent = "Your advanced learning assistant";
   question.placeholder = "Ask about modern models and workflows…";
 }

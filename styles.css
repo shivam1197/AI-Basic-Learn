@@ -75,3 +75,36 @@
   .tutor-switch + .nav-heading { margin-top: 12px; }
   .advanced .conversation { max-height: min(575px, 65vh); }
 }
+
+.experiment {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+.experiment header { padding: 19px 22px 16px; }
+#experiment-topic { font-size: 12px; font-weight: 750; color: var(--blue); margin: 0 0 5px; }
+#page-title { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.18; letter-spacing: -.045em; margin: 0; }
+#experiment-hint { color: #4c5c75; margin: 8px 0 0; }
+.experiment-stage { background: #102036; padding: 0 0 12px; }
+#simulation { display: block; width: 100%; height: auto; }
+#simulation.draggable { touch-action: none; cursor: crosshair; }
+#experiment-result {
+  display: block; margin: 0 14px; padding: 9px 12px; border-radius: 8px;
+  background: #1c314a; color: #c4f6e9; font-size: 13px; font-weight: 650;
+}
+#experiment-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 18px; padding: 15px 18px; }
+#experiment-controls label { display: block; flex: 1 1 130px; font-weight: 700; color: #384862; font-size: 13px; }
+#experiment-controls input, #experiment-controls select { display: block; width: 100%; margin-top: 5px; accent-color: var(--blue); }
+#experiment-controls input[type="range"] { padding: 0; height: 25px; }
+#experiment-controls select, #experiment-controls input[type="text"] { padding: 7px; border-radius: 6px; border: 1px solid #c4cfe0; background: white; color: #263855; font: inherit; }
+.control-value { float: right; color: var(--blue); }
+#experiment-controls button { background: var(--blue); color: white; font-weight: 650; padding: 7px 10px; border-radius: 7px; border: 1px solid transparent; }
+#experiment-controls .experiment-reset { color: #3f526b; background: white; border-color: var(--line); font-size: 12px; }
+.chat summary { cursor: pointer; font-weight: 650; }
+.chat details[open] summary { margin-bottom: 8px; }
+@media(max-width:650px) {
+  .experiment header { padding: 13px; }
+  #experiment-controls { padding: 12px; gap: 8px; }
+  #experiment-result { font-size: 12px; margin-inline: 8px; }
+}

@@ -24,9 +24,11 @@
   <header class="topbar"><span>Learning workspace <span class="chevron">/</span> <strong id="workspace-level">Basics</strong></span><button id="reset" class="reset" type="button">↻ <span>Reset chat</span></button></header>
   <div class="workspace">
     <div class="lesson">
-      <section class="hero" aria-labelledby="page-title">
-        <div class="hero-copy"><div id="hero-level" class="hero-label">✦ &nbsp; FOUNDATIONS</div><h1 id="page-title">Visual Tutor</h1><p id="hero-description">Explore artificial intelligence, one concept at a time.</p></div>
-        <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><span>✦</span><b>✧</b></div>
+      <section class="experiment" aria-labelledby="page-title">
+        <header><p id="experiment-topic"></p><h1 id="page-title"></h1><p id="experiment-hint"></p></header>
+        <div class="experiment-stage"><canvas id="simulation" width="1280" height="640" role="img" aria-describedby="experiment-result">Use the controls below to explore the simulation.</canvas>
+        <output id="experiment-result" aria-live="polite"></output></div>
+        <div id="experiment-controls"></div>
       </section>
       <section class="chat" aria-label="Tutor chat">
         <div class="chat-heading"><span class="avatar" aria-hidden="true">✦</span><div><strong id="assistant-name">Your learning assistant</strong><small><span class="status-dot"></span> Ready to help</small></div></div>
@@ -41,7 +43,7 @@
     <aside class="terms" aria-labelledby="terms-title">
       <div class="terms-heading"><span class="terms-icon" aria-hidden="true">▤</span><div><h2 id="terms-title">Key terms</h2><p id="terms-context">From this lesson</p></div></div>
       <dl id="glossary"></dl>
-      <div class="terms-note"><span aria-hidden="true">✦</span> Highlighted words in the chat also appear here.</div>
+      <div class="terms-note"><span aria-hidden="true">✦</span> Explore the highlighted terms in the lesson discussion.</div>
     </aside>
   </div>
 </main>

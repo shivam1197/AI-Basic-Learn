@@ -11,21 +11,25 @@
 <body>
 <div class="layout">
 <aside class="sidebar">
-  <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">✦</span><span>Artificial Intelligence<span class="brand-sub">BASICS</span></span></a>
+  <a class="brand" href="?tutor=basics"><span class="brand-icon" aria-hidden="true">✦</span><span>Artificial Intelligence<span class="brand-sub">VISUAL TUTOR</span></span></a>
+  <nav class="tutor-switch" aria-label="Choose a tutor">
+    <a href="?tutor=basics" id="basics-tutor" aria-current="page">Basics</a>
+    <a href="?tutor=advanced" id="advanced-tutor">Advanced</a>
+  </nav>
   <div class="nav-heading">LEARNING PATH</div>
   <nav id="topics" aria-label="Learning path"></nav>
   <div class="sidebar-end"><span class="status-dot"></span> Self-paced learning</div>
 </aside>
 <main>
-  <header class="topbar"><span>Learning workspace <span class="chevron">/</span> <strong>Visual Tutor</strong></span><button id="reset" class="reset" type="button">↻ <span>Reset chat</span></button></header>
+  <header class="topbar"><span>Learning workspace <span class="chevron">/</span> <strong id="workspace-level">Basics</strong></span><button id="reset" class="reset" type="button">↻ <span>Reset chat</span></button></header>
   <div class="workspace">
     <div class="lesson">
       <section class="hero" aria-labelledby="page-title">
-        <div class="hero-copy"><div class="hero-label">✦ &nbsp; INTERACTIVE LEARNING</div><h1 id="page-title">Visual Tutor</h1><p>Explore artificial intelligence, one concept at a time.</p></div>
+        <div class="hero-copy"><div id="hero-level" class="hero-label">✦ &nbsp; FOUNDATIONS</div><h1 id="page-title">Visual Tutor</h1><p id="hero-description">Explore artificial intelligence, one concept at a time.</p></div>
         <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><span>✦</span><b>✧</b></div>
       </section>
       <section class="chat" aria-label="Tutor chat">
-        <div class="chat-heading"><span class="avatar" aria-hidden="true">✦</span><div><strong>Your learning assistant</strong><small><span class="status-dot"></span> Ready to help</small></div></div>
+        <div class="chat-heading"><span class="avatar" aria-hidden="true">✦</span><div><strong id="assistant-name">Your learning assistant</strong><small><span class="status-dot"></span> Ready to help</small></div></div>
         <div id="conversation" class="conversation" role="log" aria-label="Messages"></div>
         <div class="chat-bottom">
           <div id="suggestions" class="suggestions" aria-label="Suggested questions"></div>

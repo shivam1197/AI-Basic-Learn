@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8fc">
+<title>Artificial Intelligence Basics | Visual Tutor</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">✦</span><span>Artificial Intelligence<span class="brand-sub">BASICS</span></span></a>
+  <div class="nav-heading">LEARNING PATH</div>
+  <nav id="topics" aria-label="Learning path"></nav>
+  <div class="sidebar-end"><span class="status-dot"></span> Self-paced learning</div>
+</aside>
+<main>
+  <header class="topbar"><span>Learning workspace <span class="chevron">/</span> <strong>Visual Tutor</strong></span><button id="reset" class="reset" type="button">↻ <span>Reset chat</span></button></header>
+  <div class="workspace">
+    <div class="lesson">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy"><div class="hero-label">✦ &nbsp; INTERACTIVE LEARNING</div><h1 id="page-title">Visual Tutor</h1><p>Explore artificial intelligence, one concept at a time.</p></div>
+        <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><span>✦</span><b>✧</b></div>
+      </section>
+      <section class="chat" aria-label="Tutor chat">
+        <div class="chat-heading"><span class="avatar" aria-hidden="true">✦</span><div><strong>Your learning assistant</strong><small><span class="status-dot"></span> Ready to help</small></div></div>
+        <div id="conversation" class="conversation" role="log" aria-label="Messages"></div>
+        <div class="chat-bottom">
+          <div id="suggestions" class="suggestions" aria-label="Suggested questions"></div>
+          <form id="chat-form"><label class="sr-only" for="question">Ask a question</label><input id="question" name="question" placeholder="Ask about artificial intelligence…" required maxlength="500" autocomplete="off"><button class="send" aria-label="Send question" type="submit">↑</button></form>
+          <small class="chat-note">Choose a lesson or ask a question about the concepts covered.</small>
+        </div>
+      </section>
+    </div>
+    <aside class="terms" aria-labelledby="terms-title">
+      <div class="terms-heading"><span class="terms-icon" aria-hidden="true">▤</span><div><h2 id="terms-title">Key terms</h2><p id="terms-context">From this lesson</p></div></div>
+      <dl id="glossary"></dl>
+      <div class="terms-note"><span aria-hidden="true">✦</span> Highlighted words in the chat also appear here.</div>
+    </aside>
+  </div>
+</main>
+</div>
+</body>
+</html>

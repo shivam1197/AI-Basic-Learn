@@ -1,0 +1,108 @@
+export const lessons = [
+  {
+    title: "Artificial Intelligence",
+    aliases: /artificial intelligence|\bai\b|intelligence|overview/,
+    text: "Artificial Intelligence is the field of building computer systems that perform tasks such as recognizing images, understanding language, or making predictions. A Model is a system that processes an Input to produce an Output.",
+    example: "Imagine sorting photos. The system receives a photo, estimates what it shows, and returns a label such as “cat.”",
+    diagram: "From a photo to a prediction",
+    steps: [
+      ["Input", "A photo enters the system", "The photo is converted into numbers representing its pixels."],
+      ["Model", "Patterns are analyzed", "The model uses patterns learned from example images to estimate what the photo shows."],
+      ["Output", "A prediction is returned", "The most likely label might be “cat.” A prediction can still be wrong."],
+    ],
+    terms: {
+      "Artificial Intelligence": "The field of building computer systems that perform tasks associated with human intelligence.",
+      "Input": "Information given to a system, such as a photo or a question.",
+      "Model": "A mathematical system that processes information to generate a result.",
+      "Output": "The result a system produces, such as a label or an answer.",
+    },
+  },
+  {
+    title: "Machine Learning",
+    aliases: /machine learning|\bml\b|training|supervised|dataset|data set|overfit|unseen|learn from|learn patterns|learns? from|train/,
+    text: "Machine Learning uses examples to improve how a system performs a task. During Training, the algorithm adjusts its model to fit patterns in the examples. Generalization is how well the model performs on new examples.",
+    example: "In Supervised Learning, an email filter trains on messages labeled “spam” or “not spam,” then gets tested on messages it has never seen.",
+    diagram: "How a spam filter learns",
+    steps: [
+      ["Labeled examples", "Emails with known categories", "The labels give the model examples of the outcomes it should predict."],
+      ["Training", "The model adjusts", "The algorithm adjusts the model to reduce prediction errors on the training examples."],
+      ["Evaluation", "Try unseen emails", "Use a separate test set to measure how well the model handles new examples."],
+    ],
+    terms: {
+      "Machine Learning": "A branch of artificial intelligence that learns patterns from data.",
+      "Training": "The process of adjusting a model using examples.",
+      "Generalization": "How well a model performs on examples it did not see during training.",
+      "Supervised Learning": "Training with examples that include known target answers.",
+    },
+  },
+  {
+    title: "Neural Networks",
+    aliases: /neural network|deep learning|weights?|hidden layer|neurons?/,
+    text: "A Neural Network is a model made of layers of connected numerical units. Connections have Weights that affect how strongly signals influence the next layer. Deep Learning uses neural networks with many layers.",
+    example: "To read a handwritten digit, layers combine pixel values into signals that help distinguish shapes such as a loop or a straight line.",
+    diagram: "How layers process a handwritten digit",
+    steps: [
+      ["Input Layer", "Read pixel values", "Each pixel is represented as a number, such as its brightness."],
+      ["Hidden Layer", "Transform signals", "Units combine incoming values using weights and transform the result."],
+      ["Output Layer", "Score possible digits", "The network returns a score for each digit from zero to nine."],
+    ],
+    terms: {
+      "Neural Network": "A model built from connected layers of numerical units.",
+      "Weights": "Learned values that control how strongly one signal affects another.",
+      "Hidden Layer": "A layer between the input and output that transforms signals.",
+      "Deep Learning": "Machine learning that uses neural networks with many layers.",
+    },
+  },
+  {
+    title: "Generative Artificial Intelligence",
+    aliases: /generat|create|image generation|diffusion/,
+    text: "Generative Artificial Intelligence produces content such as text, images, or audio. A Prompt gives the system direction. During Inference, a trained model processes the prompt and generates a result.",
+    example: "With the prompt “Draw a lighthouse at sunset,” an image generator produces a picture based on patterns learned during training.",
+    diagram: "How a prompt becomes an image",
+    steps: [
+      ["Prompt", "Describe the picture", "Details about the subject, setting, and style help guide the model."],
+      ["Inference", "Generate a candidate", "The trained model uses your instructions and learned patterns to produce a candidate image."],
+      ["Review", "Check the result", "Compare the image to your request, then revise the prompt if needed."],
+    ],
+    terms: {
+      "Generative Artificial Intelligence": "Artificial intelligence that produces content such as text, images, or audio.",
+      "Prompt": "An instruction or question that guides a model’s response.",
+      "Inference": "Using a trained model to produce a result from an input.",
+    },
+  },
+  {
+    title: "Large Language Models",
+    aliases: /language model|\bllms?\b|token|context window|words|transformer|chatbot|\bgpt\b/,
+    text: "A Large Language Model learns patterns in text. It breaks an input into Tokens. Many language models generate a reply by predicting one token at a time using the text available in their Context Window.",
+    example: "After “The capital of France is,” the model may assign a high probability to the token for “Paris.” The same process can also produce factual errors.",
+    diagram: "How a language model continues text",
+    steps: [
+      ["Tokens", "Split text into pieces", "Depending on the model, a piece might be a word, part of a word, or punctuation."],
+      ["Prediction", "Score possible next tokens", "The model estimates which tokens could plausibly come next given the current context."],
+      ["Continuation", "Append a token and repeat", "Each generated token can help shape the next prediction."],
+    ],
+    terms: {
+      "Large Language Model": "A model trained on large amounts of text to process and generate language.",
+      "Tokens": "Pieces of text processed by a language model.",
+      "Context Window": "The amount of text, measured in tokens, that a model can consider at once.",
+    },
+  },
+  {
+    title: "Responsible Artificial Intelligence",
+    aliases: /responsib|ethic|bias|fairness|privacy|hallucinat|verif|safe|accuracy|fact.check/,
+    text: "Responsible Artificial Intelligence means considering how systems affect people. Bias can lead to uneven outcomes, and a Hallucination can make an unsupported claim sound convincing. Human Oversight helps catch problems before decisions are acted on.",
+    example: "Before sharing a generated report, verify its claims against reliable sources and check whether its recommendations treat people fairly.",
+    diagram: "Review a result before relying on it",
+    steps: [
+      ["Inspect", "Look for unsupported claims", "Identify claims that need sources and check for missing or skewed perspectives."],
+      ["Verify", "Check evidence and effects", "Compare factual claims with reliable sources and consider who could be affected by errors."],
+      ["Decide", "Use human judgment", "Correct, discard, or escalate questionable output before relying on it."],
+    ],
+    terms: {
+      "Responsible Artificial Intelligence": "Practices for designing and using artificial intelligence with attention to people and harms.",
+      "Bias": "Systematic patterns that can produce skewed or unfair outcomes.",
+      "Hallucination": "A plausible-sounding claim generated without reliable support.",
+      "Human Oversight": "People reviewing a system’s behavior and deciding when to intervene.",
+    },
+  },
+];
